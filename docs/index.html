@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recovery Daily Meditation — Mobile Setup</title>
+  <meta name="description" content="Simple one-tap copy setup for the Recovery Daily Meditation Gemini Skill on your phone.">
+  <style>
+    :root {
+      --bg: #f6f8f7;
+      --surface: #ffffff;
+      --surface-subtle: #eef3f1;
+      --text: #182321;
+      --muted: #4f615d;
+      --border: #d5dfdc;
+      --accent: #1d6b5e;
+      --accent-hover: #155349;
+      --accent-text: #ffffff;
+      --ok: #1f7a4c;
+      --ok-bg: #e7f6ee;
+      --warn: #8a3d14;
+      --warn-bg: #fdf1ea;
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1615;
+        --surface: #17211f;
+        --surface-subtle: #1f2d2a;
+        --text: #edf3f1;
+        --muted: #a2b5b0;
+        --border: #2a3a36;
+        --accent: #2f9a87;
+        --accent-hover: #268272;
+        --accent-text: #091311;
+        --ok: #5cd495;
+        --ok-bg: #122b1e;
+        --warn: #ffb085;
+        --warn-bg: #2f1b10;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .steps {
+      margin: 10px 0 14px;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .steps li {
+      margin-bottom: 5px;
+    }
+
+    .steps strong {
+      color: var(--text);
+    }
+
+    .copy-group {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .copy-group:first-of-type {
+      margin-top: 8px;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .copy-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .copy-meta strong {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .preview-line {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    button.copy-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.05s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    button.copy-btn:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    button.copy-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    button.copy-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.copy-btn.secondary {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    button.copy-btn.secondary:hover:not(:disabled) {
+      background: var(--border);
+    }
+
+    button.copy-btn.copied {
+      background: var(--ok-bg);
+      color: var(--ok);
+      border: 1px solid var(--ok);
+    }
+
+    .status {
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid currentColor;
+      display: none;
+    }
+
+    .status.show { display: block; }
+
+    .status button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    details {
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--accent);
+      padding: 4px 0;
+    }
+
+    textarea.fallback {
+      width: 100%;
+      min-height: 180px;
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      resize: vertical;
+    }
+
+    .note {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    footer nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Recovery Daily Meditation</h1>
+      <div class="badge-row">
+        <span class="badge" id="version-badge">Loading latest…</span>
+        <span class="badge">Anonymous · Private</span>
+      </div>
+      <p class="subtitle">
+        No emails, no invites, no downloads. Your copy stays private inside your own Google account.
+      </p>
+    </header>
+
+    <div class="status" id="error-box" role="alert">
+      <div id="error-msg">Couldn't load the latest instructions.</div>
+      <div>
+        <button type="button" id="retry-btn">Try again</button>
+        &nbsp;or open <a href="https://raw.githubusercontent.com/slingshotsean/recovery-daily-meditation/main/skill/SKILL.md" target="_blank" rel="noopener">raw SKILL.md</a> directly.
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="skill-heading">
+      <h2 id="skill-heading">
+        Save as a Permanent Skill
+        <span class="tag">~45 sec · Best</span>
+      </h2>
+      <ol class="steps">
+        <li>Open the <strong>Gemini app</strong> → <strong>Menu → Customize</strong> <em>(tap <strong>More</strong> first if needed)</em> → <strong>Skills</strong>.</li>
+        <li>Tap <strong>Create → Create manually</strong>.</li>
+        <li>Tap each button below and paste into the matching box.</li>
+        <li>Tap <strong>Save</strong>. Start any day by typing <strong><code>daily meditation</code></strong>.</li>
+      </ol>
+
+      <div class="copy-group">
+        <div class="copy-meta">
+          <strong>1. Name</strong>
+          <span>Paste into Name box</span>
+        </div>
+        <div class="preview-line" id="name-preview">recovery-daily-meditation</div>
+        <button type="button" class="copy-btn" data-copy="name" disabled>Copy Name</button>
+      </div>
+
+      <div class="copy-group">
+        <div class="copy-meta">
+          <strong>2. Description</strong>
+          <span>Paste into Description box</span>
+        </div>
+        <div class="preview-line" id="desc-preview">Loading…</div>
+        <button type="button" class="copy-btn" data-copy="description" disabled>Copy Description</button>
+      </div>
+
+      <div class="copy-group">
+        <div class="copy-meta">
+          <strong>3. Instructions</strong>
+          <span id="inst-meta">Loading…</span>
+        </div>
+        <button type="button" class="copy-btn" data-copy="instructions" disabled>Copy Instructions</button>
+        <details id="preview-details">
+          <summary>Preview or select instructions manually</summary>
+          <textarea class="fallback" id="inst-preview" readonly aria-label="Skill instructions preview"></textarea>
+        </details>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quick-heading">
+      <h2 id="quick-heading">
+        Just Try It Today
+        <span class="tag">~10 sec</span>
+      </h2>
+      <ol class="steps">
+        <li>Tap the button below.</li>
+        <li>Open a <strong>new Gemini chat</strong>, paste, and send.</li>
+        <li><strong>Pin the chat</strong> so you can come back to it tomorrow.</li>
+      </ol>
+      <button type="button" class="copy-btn secondary" data-copy="starter" disabled>Copy Starter Prompt</button>
+      <p class="note">No Skills menu needed — great if you want to try the meditation first.</p>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>How to update when a new version comes out (~20 sec)</summary>
+        <ol class="steps" style="margin-top: 10px;">
+          <li>Open <strong>Gemini app → Menu → Customize → Skills → <code>recovery-daily-meditation</code> → Edit</strong>.</li>
+          <li>Select all text in the <strong>Instructions</strong> box and delete it.</li>
+          <li>Tap <strong>Copy Instructions</strong> above, paste it in, and tap <strong>Save</strong>.</li>
+        </ol>
+        <p class="note">
+          Because copies stay private to each person's Google account, they don't auto-update. Check the
+          <a href="https://gist.github.com/slingshotsean/24e5067a2dd4f47713a7cc7bb0359356" target="_blank" rel="noopener">Public Service Log</a>
+          for changelog notes.
+        </p>
+      </details>
+
+      <details>
+        <summary>Alternative: upload a file (computer or mobile browser)</summary>
+        <p class="note" style="margin-top: 8px;">
+          If you prefer uploading a file instead of copy-pasting, open
+          <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a>
+          in your browser (enable <strong>Desktop site</strong> if Upload is hidden) and upload:
+        </p>
+        <ul class="steps" style="margin-bottom: 4px;">
+          <li><a href="https://github.com/slingshotsean/recovery-daily-meditation/releases/latest/download/recovery-daily-meditation.zip">recovery-daily-meditation.zip</a> <em>(includes <code>SKILL.md</code> + <code>readme.md</code>)</em></li>
+          <li><a href="https://raw.githubusercontent.com/slingshotsean/recovery-daily-meditation/main/skill/SKILL.md">SKILL.md only</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <footer>
+      <nav aria-label="Links">
+        <a href="https://gist.github.com/slingshotsean/24e5067a2dd4f47713a7cc7bb0359356" target="_blank" rel="noopener">Public Service Log</a>
+        <a href="https://forms.gle/Uo7DvKLPfu86VmDPA" target="_blank" rel="noopener">Anonymous Feedback</a>
+        <a href="https://github.com/slingshotsean/recovery-daily-meditation/blob/main/skill/readme.md" target="_blank" rel="noopener">Read-Aloud Guide</a>
+        <a href="https://github.com/slingshotsean/recovery-daily-meditation" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p style="margin: 0;">
+        This tool is a personal service project meant to serve as a supplement to, not a replacement for, the SAA fellowship, a sponsor, and the Twelve Steps. No tracking, cookies, or analytics are used on this page.
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const RAW_SKILL_URL =
+        "https://raw.githubusercontent.com/slingshotsean/recovery-daily-meditation/main/skill/SKILL.md";
+
+      const payload = {
+        name: "",
+        description: "",
+        instructions: "",
+        starter: ""
+      };
+
+      const versionBadge = document.getElementById("version-badge");
+      const namePreview = document.getElementById("name-preview");
+      const descPreview = document.getElementById("desc-preview");
+      const instMeta = document.getElementById("inst-meta");
+      const instPreview = document.getElementById("inst-preview");
+      const previewDetails = document.getElementById("preview-details");
+      const errorBox = document.getElementById("error-box");
+      const errorMsg = document.getElementById("error-msg");
+      const retryBtn = document.getElementById("retry-btn");
+      const buttons = Array.from(document.querySelectorAll("button.copy-btn"));
+
+      function unquoteYaml(val) {
+        const trimmed = val.trim();
+        if (
+          (trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+          (trimmed.startsWith("'") && trimmed.endsWith("'"))
+        ) {
+          return trimmed.slice(1, -1);
+        }
+        return trimmed;
+      }
+
+      function parseSkillMarkdown(raw) {
+        const normalized = raw.replace(/\r\n/g, "\n");
+        let frontmatter = "";
+        let body = normalized;
+
+        if (normalized.startsWith("---\n")) {
+          const endIdx = normalized.indexOf("\n---\n", 4);
+          if (endIdx !== -1) {
+            frontmatter = normalized.slice(4, endIdx);
+            body = normalized.slice(endIdx + 5).replace(/^\n+/, "");
+          }
+        }
+
+        const fm = {};
+        const lines = frontmatter.split("\n");
+        for (let i = 0; i < lines.length; i++) {
+          const match = lines[i].match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
+          if (!match) continue;
+          const key = match[1];
+          const val = match[2].trim();
+          if (/^[>|][+-]?$/.test(val)) {
+            const block = [];
+            while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === "")) {
+              i++;
+              block.push(lines[i].replace(/^\s+/, ""));
+            }
+            const joiner = val.startsWith(">") ? " " : "\n";
+            fm[key] = block.join(joiner).trim();
+          } else {
+            fm[key] = unquoteYaml(val);
+          }
+        }
+
+        const versionMatch = body.match(/\*\*Version:\*\*\s*([^\s*]+)/);
+        const updatedMatch = body.match(/\*\*Last Updated:\*\*\s*([0-9]{4}-[0-9]{2}-[0-9]{2})/);
+
+        return {
+          name: fm.name || "recovery-daily-meditation",
+          description: fm.description || "",
+          instructions: body,
+          version: versionMatch ? versionMatch[1] : "",
+          updated: updatedMatch ? updatedMatch[1] : ""
+        };
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to legacy textarea copy.
+          }
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function setButtonLabel(btn, originalText, ok) {
+        if (ok) {
+          btn.classList.add("copied");
+          btn.textContent = "✓ Copied — now paste into Gemini";
+          if (navigator.vibrate) {
+            try { navigator.vibrate(25); } catch (_) {}
+          }
+        } else {
+          btn.textContent = "Tap preview below to copy manually";
+          previewDetails.open = true;
+          instPreview.focus();
+          instPreview.select();
+        }
+        clearTimeout(btn._resetTimer);
+        btn._resetTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          btn.textContent = originalText;
+        }, 2600);
+      }
+
+      buttons.forEach((btn) => {
+        const originalText = btn.textContent;
+        btn.addEventListener("click", async () => {
+          const key = btn.dataset.copy;
+          const text = payload[key];
+          if (!text) return;
+          const ok = await copyText(text);
+          setButtonLabel(btn, originalText, ok);
+        });
+      });
+
+      async function loadSkill() {
+        errorBox.classList.remove("show");
+        buttons.forEach((b) => { b.disabled = true; });
+        try {
+          const resp = await fetch(RAW_SKILL_URL, { cache: "no-store" });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const raw = await resp.text();
+          const parsed = parseSkillMarkdown(raw);
+
+          payload.name = parsed.name;
+          payload.description = parsed.description;
+          payload.instructions = parsed.instructions;
+          payload.starter =
+            "Follow these instructions strictly for our daily 12-Step (SAA) recovery meditation session. Begin immediately with today's daily meditation.\n\n" +
+            parsed.instructions;
+
+          namePreview.textContent = parsed.name;
+          descPreview.textContent = parsed.description;
+          const lines = parsed.instructions.split("\n").length;
+          const kb = (new TextEncoder().encode(parsed.instructions).length / 1024).toFixed(1);
+          instMeta.textContent = lines + " lines · " + kb + " KB";
+          instPreview.value = parsed.instructions;
+
+          const parts = [];
+          if (parsed.version) parts.push("v" + parsed.version);
+          if (parsed.updated) parts.push("Updated " + parsed.updated);
+          versionBadge.textContent = parts.length ? parts.join(" · ") : "Latest";
+
+          buttons.forEach((b) => {
+            const key = b.dataset.copy;
+            b.disabled = !payload[key];
+          });
+        } catch (err) {
+          versionBadge.textContent = "Offline";
+          descPreview.textContent = "Could not load automatically.";
+          instMeta.textContent = "Unavailable";
+          errorMsg.textContent = "Couldn't load the latest SKILL.md (" + err.message + ").";
+          errorBox.classList.add("show");
+        }
+      }
+
+      retryBtn.addEventListener("click", loadSkill);
+      loadSkill();
+    })();
+  </script>
+</body>
+</html>
