@@ -1,8 +1,8 @@
 # Recovery Daily Meditation (`recovery-daily-meditation`)
 
-**Version:** 2.0.0-Beta  
+**Version:** 2.0.1-Beta  
 **Status:** Beta / Fellowship Testing  
-**Last Updated:** 2026-12-31  
+**Last Updated:** 2027-01-02  
 **Build Signature & Public Service Log:** [GitHub Gist — Public Service Log](https://gist.github.com/slingshotsean/24e5067a2dd4f47713a7cc7bb0359356)  
 **Feedback Form:** [Anonymous Feedback Form](https://forms.gle/Uo7DvKLPfu86VmDPA)
 
@@ -13,7 +13,7 @@
 * **This Guide (`readme.md`):** Bundled with `recovery-daily-meditation` and mirrored alongside the service log.
 * **Report an Issue or Suggest an Edit:** [Anonymous Feedback Form](https://forms.gle/Uo7DvKLPfu86VmDPA)
 * **Official Literature Verification:** [Public Online Version of the SAA Basic Text](https://saa-recovery.org/literature/sex-addicts-anonymous-the-basic-text-of-the-saa-fellowship/)
-* **Official Daily Reading:** [SAA Daily Meditation from *Voices of Recovery*](https://saa-recovery.org/daily-meditation-from-voices-of-recovery)
+* **Official Daily Reading:** [SAA Daily Meditation from *Voices of Recovery*](https://saa-recovery.org/daily-meditation-from-voices-of-recovery/)
 
 ## 1. User Guide
 Trigger with `hi`, `hello`, `daily meditation`, or `@recovery-daily-meditation`. Follow the reading and prayer, choose Options 1–6 in the engagement menu, and finish with H-O-W-N plus a 0–10 Sanity Score (scores of 4 or below prompt Outreach).

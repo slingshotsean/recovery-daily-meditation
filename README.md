@@ -2,7 +2,7 @@
 
 A daily 12-Step (SAA) recovery meditation, reflection, character asset commitment, HOW check-in, and Serenity Prayer for the **Gemini App** (and Antigravity / `agy`).
 
-**Version:** `2.0.0-Beta` · **Last Updated:** `2026-12-31`  
+**Version:** `2.0.1-Beta` · **Last Updated:** `2027-01-02`  
 [Public Service Log](https://gist.github.com/slingshotsean/24e5067a2dd4f47713a7cc7bb0359356) · [Anonymous Feedback Form](https://forms.gle/Uo7DvKLPfu86VmDPA)
 
 > *This tool is a personal service project meant to serve as a supplement to, not a replacement for, the SAA fellowship, a sponsor, and the Twelve Steps.*
